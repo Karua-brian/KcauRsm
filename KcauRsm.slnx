@@ -1,5 +1,13 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/KcauRsm.API/KcauRsm.API.csproj" />
+    <Project Path="src/KcauRsm.Application/KcauRsm.Application.csproj" />
+    <Project Path="src/KcauRsm.Domain/KcauRsm.Domain.csproj" />
+    <Project Path="src/KcauRsm.Infrastructure/KcauRsm.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KcauRsm.ApplicationTests/KcauRsm.ApplicationTests.csproj" />
+    <Project Path="tests/KcauRsm.InfrastructureTests/KcauRsm.InfrastructureTests.csproj" />
+    <Project Path="tests/KcauRsm.UnitTests/KcauRsm.UnitTests.csproj" />
   </Folder>
 </Solution>
