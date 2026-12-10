@@ -1,0 +1,20 @@
+# Build
+bin/
+obj/
+appsettings.json
+appsettings.Development.json
+appsettings.Development.Tests.json
+
+# User files
+.vscode/
+.idea/
+.vs
+
+# Environment
+.env
+.env.test.local
+.env.test.admin.local
+.domora-test-cluster-id
+
+# Logs
+*.log
