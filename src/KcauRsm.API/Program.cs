@@ -1,7 +1,12 @@
+using KcauRsm.API;
 using KcauRsm.API.Endpoints.Requests;
 using KcauRsm.API.Endpoints.Categories;
+using KcauRsm.API.Endpoints.Authentication;
 using KcauRsm.Application;
 using KcauRsm.Infrastructure;
+using KcauRsm.Infrastructure.Identity;
+using Microsoft.AspNetCore.Authentication.BearerToken;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +24,16 @@ if (string.IsNullOrWhiteSpace(connectionString))
         "Set KCAURSM_DB_CONNECTION.");
 }
 
-builder.Services.AddInfrastructure(connectionString);
+var isDevelopment = builder.Environment.IsDevelopment();
+var identityProvisioning = new IdentityProvisioningOptions(
+    isDevelopment,
+    ReadDemoAccounts(builder.Configuration, isDevelopment, "Students"),
+    ReadDemoAccounts(builder.Configuration, isDevelopment, "Staff"),
+    ReadDemoAccounts(builder.Configuration, isDevelopment, "Administrators"));
+
+builder.Services.AddInfrastructure(connectionString, identityProvisioning);
+builder.Services.AddHostedService<IdentityInitializerHostedService>();
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -29,8 +43,32 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapLoginEndpoint();
+app.MapRefreshTokenEndpoint();
 app.MapSubmitRequestEndpoint();
 app.MapTrackRequestEndpoint();
 app.MapGetActiveCategoriesEndpoint();
 
 app.Run();
+
+static IReadOnlyList<DemoIdentityAccountOptions> ReadDemoAccounts(
+    IConfiguration configuration,
+    bool isDevelopment,
+    string group)
+{
+    if (!isDevelopment)
+        return [];
+
+    var section = configuration.GetSection($"Identity:DemoAccounts:{group}");
+    if (!section.Exists())
+        return [];
+
+    if (section["Email"] is not null || section["Password"] is not null)
+        return [new DemoIdentityAccountOptions(section["Email"], section["Password"])];
+
+    return section.GetChildren()
+        .Select(account => new DemoIdentityAccountOptions(account["Email"], account["Password"]))
+        .ToArray();
+}

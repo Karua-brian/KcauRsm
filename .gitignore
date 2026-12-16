@@ -18,3 +18,4 @@ appsettings.Development.Tests.json
 
 # Logs
 *.log
+.DS_Store

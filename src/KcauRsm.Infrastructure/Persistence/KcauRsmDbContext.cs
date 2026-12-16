@@ -1,13 +1,16 @@
 
 using KcauRsm.Domain.Categories;
 using KcauRsm.Domain.Requests;
+using KcauRsm.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace KcauRsm.Infrastructure.Persistence;
 
 public sealed class KcauRsmDbContext(
     DbContextOptions<KcauRsmDbContext> options)
-    : DbContext(options)
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options)
 {
     public DbSet<ServiceRequest> ServiceRequests =>
         Set<ServiceRequest>();
