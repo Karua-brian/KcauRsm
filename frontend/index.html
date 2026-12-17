@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10264a" />
+    <meta name="description" content="KCAU Student Request Service Management System" />
+    <title>KCAU Student Request Service Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="KCA University Student Services home">
+        <span class="brand-name">KCA<span>U</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-caption">STUDENT<br />SERVICES</span>
+      </a>
+      <div class="header-title">KCAU Student Request Service Management System</div>
+      <div class="header-session" id="header-session" hidden>
+        <span class="session-indicator"></span>
+        <span id="session-label">Signed in</span>
+        <button class="button button-quiet button-small" id="logout-button" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="login-layout" id="login-view">
+        <div class="welcome-panel">
+          <div class="welcome-inner">
+            <p class="eyebrow eyebrow-gold">KCA UNIVERSITY · STUDENT SERVICES</p>
+            <h1>Support for your<br /><span>student journey.</span></h1>
+            <p class="welcome-copy">Submit a service request, follow its progress, and connect with the right university team.</p>
+            <div class="welcome-points">
+              <div><span class="point-mark">01</span><span>One place for student services</span></div>
+              <div><span class="point-mark">02</span><span>Clear updates at every step</span></div>
+              <div><span class="point-mark">03</span><span>Support from KCAU teams</span></div>
+            </div>
+            <div class="welcome-footer">ADVANCING KNOWLEDGE, DRIVING CHANGE</div>
+          </div>
+        </div>
+
+        <div class="entry-column">
+          <section class="surface login-card" aria-labelledby="login-heading">
+            <div class="card-kicker">PORTAL ACCESS</div>
+            <h2 id="login-heading">Welcome back</h2>
+            <p class="muted">Sign in with your KCAU account to continue.</p>
+            <div class="alert" id="login-alert" role="alert" hidden></div>
+            <form id="login-form" class="form-stack">
+              <label for="login-email">University email</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" placeholder="name@kcau.ac.ke" required />
+              <div class="label-row"><label for="login-password">Password</label></div>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button class="button button-primary button-full" id="login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="login-note">Access is provided by your assigned university account. Public registration is not available.</p>
+          </section>
+
+          <section class="surface guest-card" aria-labelledby="guest-heading">
+            <div class="guest-heading-row">
+              <div>
+                <div class="card-kicker">REQUEST STATUS</div>
+                <h2 id="guest-heading">Track a request</h2>
+              </div>
+              <span class="tracking-icon" aria-hidden="true">↗</span>
+            </div>
+            <p class="muted">Enter the reference you received after submitting. Tracking shows status and dates only.</p>
+            <form class="tracking-form" id="guest-track-form">
+              <label class="visually-hidden" for="guest-reference">Request reference</label>
+              <input id="guest-reference" name="reference" placeholder="e.g. KCAU-2026-ABC123" required />
+              <button class="button button-outline" type="submit">Track</button>
+            </form>
+            <div id="guest-track-result" aria-live="polite"></div>
+          </section>
+          <p class="entry-footnote">For account assistance, contact the relevant KCAU service desk.</p>
+        </div>
+      </section>
+
+      <section class="portal-view" id="portal-view" hidden>
+        <div class="portal-heading">
+          <div>
+            <p class="eyebrow" id="workspace-label">STUDENT WORKSPACE</p>
+            <h1 id="page-title">Your requests</h1>
+            <p class="muted" id="page-subtitle">Submit a request or check its progress.</p>
+          </div>
+          <div class="portal-heading-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <nav class="workspace-nav" id="workspace-nav" aria-label="Workspace sections"></nav>
+        <div class="alert" id="portal-alert" role="alert" hidden></div>
+        <div id="portal-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>KCAU Student Request Service Management System</span>
+      <span>Student Services · KCA University</span>
+    </footer>
+
+    <dialog class="action-dialog" id="action-dialog">
+      <form method="dialog" id="action-form">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <p class="card-kicker" id="action-kicker">REQUEST UPDATE</p>
+        <h2 id="action-title">Request information</h2>
+        <p class="muted" id="action-description"></p>
+        <label for="action-note" id="action-label">Note for the student</label>
+        <textarea id="action-note" rows="4" maxlength="1000" required></textarea>
+        <div class="dialog-actions">
+          <button class="button button-outline" value="cancel" type="button" id="action-cancel">Cancel</button>
+          <button class="button button-primary" value="default" type="submit" id="action-confirm">Continue</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
