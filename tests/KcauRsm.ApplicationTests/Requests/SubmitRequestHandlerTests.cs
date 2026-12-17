@@ -144,6 +144,10 @@ public sealed class SubmitRequestHandlerTests
         public Task SaveChangesAsync(
             ServiceRequest request,
             CancellationToken cancellationToken) => Task.CompletedTask;
+
+        public Task<KcauRsm.Application.Admin.Dashboard.AdminDashboardSnapshot> GetAdminDashboardAsync(
+            CancellationToken cancellationToken) => Task.FromResult(
+                new KcauRsm.Application.Admin.Dashboard.AdminDashboardSnapshot(0, [], [], [], []));
     }
 
     private sealed class FakeCategoryRepository(

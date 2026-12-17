@@ -65,5 +65,9 @@ public sealed class TrackRequestHandlerTests
         public Task SaveChangesAsync(
             KcauRsm.Domain.Requests.ServiceRequest request,
             CancellationToken cancellationToken) => Task.CompletedTask;
+
+        public Task<KcauRsm.Application.Admin.Dashboard.AdminDashboardSnapshot> GetAdminDashboardAsync(
+            CancellationToken cancellationToken) => Task.FromResult(
+                new KcauRsm.Application.Admin.Dashboard.AdminDashboardSnapshot(0, [], [], [], []));
     }
 }

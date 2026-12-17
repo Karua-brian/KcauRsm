@@ -41,6 +41,7 @@ internal static class IdentityTestServiceProvider
         });
         services.AddSingleton(provisioningOptions);
         services.AddScoped<IdentityInitializer>();
+        services.AddScoped<DevelopmentDemoRequestSeeder>();
 
         return services.BuildServiceProvider();
     }

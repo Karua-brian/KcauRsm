@@ -1,6 +1,7 @@
 using KcauRsm.Domain.Requests;
 using KcauRsm.Application.Requests.TrackRequest;
 using KcauRsm.Application.Requests.StaffProcessing;
+using KcauRsm.Application.Admin.Dashboard;
 
 namespace KcauRsm.Application.Common.Persistence;
 
@@ -25,5 +26,8 @@ public interface IServiceRequestRepository
 
     Task SaveChangesAsync(
         ServiceRequest request,
+        CancellationToken cancellationToken);
+
+    Task<AdminDashboardSnapshot> GetAdminDashboardAsync(
         CancellationToken cancellationToken);
 }

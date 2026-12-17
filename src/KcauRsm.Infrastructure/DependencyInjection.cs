@@ -47,6 +47,7 @@ public static class DependencyInjection
 
         services.AddSingleton(identityProvisioning);
         services.AddScoped<IdentityInitializer>();
+        services.AddScoped<DevelopmentDemoRequestSeeder>();
 
         services.AddScoped<IServiceRequestRepository, ServiceRequestRepository>();
         services.AddScoped<IServiceCategoryRepository, ServiceCategoryRepository>();

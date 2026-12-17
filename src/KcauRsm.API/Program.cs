@@ -3,6 +3,7 @@ using KcauRsm.API.Endpoints.Requests;
 using KcauRsm.API.Endpoints.Categories;
 using KcauRsm.API.Endpoints.Authentication;
 using KcauRsm.API.Endpoints.StaffRequests;
+using KcauRsm.API.Endpoints.Admin;
 using KcauRsm.Application;
 using KcauRsm.Infrastructure;
 using KcauRsm.Infrastructure.Identity;
@@ -52,6 +53,7 @@ app.MapSubmitRequestEndpoint();
 app.MapStaffRequestEndpoints();
 app.MapTrackRequestEndpoint();
 app.MapGetActiveCategoriesEndpoint();
+app.MapGetAdminDashboardEndpoint();
 
 app.Run();
 
