@@ -1,3 +1,8 @@
+using System.Reflection;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
+
 namespace KcauRsm.Infrastructure.Persistence;
 
 public sealed class KcauRsmDbContextFactory

@@ -1,6 +1,7 @@
 using KcauRsm.Application.Categories.GetActiveCategories;
 using KcauRsm.Application.Requests.SubmitRequest;
 using KcauRsm.Application.Requests.TrackRequest;
+using KcauRsm.Application.Requests.StaffProcessing;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace KcauRsm.Application;
@@ -13,6 +14,8 @@ public static class DependencyInjection
         services.AddScoped<SubmitRequestHandler>();
         services.AddScoped<TrackRequestHandler>();
         services.AddScoped<GetActiveCategoriesHandler>();
+        services.AddScoped<GetStaffRequestQueueHandler>();
+        services.AddScoped<ProcessStaffRequestHandler>();
 
         return services;
     }

@@ -62,5 +62,15 @@ public sealed class TrackRequestEndpointTests
         public Task<TrackRequestResult?> GetTrackingByReferenceAsync(
             string reference,
             CancellationToken cancellationToken) => Task.FromResult(result);
+
+        public Task<IReadOnlyList<KcauRsm.Application.Requests.StaffProcessing.StaffRequestQueueItem>>
+            GetStaffQueueAsync(Guid staffId, bool includeAll, CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<KcauRsm.Application.Requests.StaffProcessing.StaffRequestQueueItem>>([]);
+
+        public Task<ServiceRequest?> GetForProcessingByReferenceAsync(
+            string reference,
+            CancellationToken cancellationToken) => Task.FromResult<ServiceRequest?>(null);
+
+        public Task SaveChangesAsync(ServiceRequest request, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }

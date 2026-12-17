@@ -52,5 +52,18 @@ public sealed class TrackRequestHandlerTests
             LookedUpReference = reference;
             return Task.FromResult(result);
         }
+
+        public Task<IReadOnlyList<KcauRsm.Application.Requests.StaffProcessing.StaffRequestQueueItem>>
+            GetStaffQueueAsync(Guid staffId, bool includeAll, CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<KcauRsm.Application.Requests.StaffProcessing.StaffRequestQueueItem>>([]);
+
+        public Task<KcauRsm.Domain.Requests.ServiceRequest?> GetForProcessingByReferenceAsync(
+            string reference,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<KcauRsm.Domain.Requests.ServiceRequest?>(null);
+
+        public Task SaveChangesAsync(
+            KcauRsm.Domain.Requests.ServiceRequest request,
+            CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }
